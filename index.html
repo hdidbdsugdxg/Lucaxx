@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>lucaxx script!</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600&display=swap" rel="stylesheet">
+
+<style>
+body{
+    margin:0;
+    background:black;
+    font-family:'Orbitron',sans-serif;
+    color:red;
+}
+
+/* layout */
+.layout{
+    display:flex;
+    min-height:100vh;
+}
+
+/* menu */
+.menu{
+    width:200px;
+    border-right:2px solid red;
+    padding:15px;
+}
+.menu a{
+    display:block;
+    margin-bottom:15px;
+    padding:12px;
+    text-align:center;
+    text-decoration:none;
+    color:red;
+    border:2px solid red;
+    box-shadow:0 0 10px red;
+    transition: all 0.3s ease;
+}
+.menu a:hover{
+    transform: translateX(10px) scale(1.05);
+    background:red;
+    color:black;
+    box-shadow:0 0 30px red;
+}
+
+/* conteudo */
+.conteudo{
+    flex:1;
+    display:none;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+}
+.conteudo.ativo{
+    display:flex;
+}
+
+h1{
+    margin-bottom:30px;
+    text-shadow:
+        0 0 5px red,
+        0 0 15px red,
+        0 0 30px red;
+}
+
+/* quadrados */
+.container{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+}
+
+/* 🔴 QUADRADOS COM NÉON */
+.quadrado{
+    width:140px;
+    height:140px;
+    background:black;
+    border:3px solid red;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+
+    color:red;
+    font-size:14px;
+
+    /* brilho néon constante */
+    box-shadow:
+        0 0 10px red,
+        0 0 20px red,
+        0 0 35px red;
+
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* brilho MAIS FORTE ao passar o cursor */
+.quadrado:hover{
+    transform: scale(1.12);
+    box-shadow:
+        0 0 15px red,
+        0 0 30px red,
+        0 0 60px red;
+}
+</style>
+
+<script>
+function mostrar(id){
+    document.querySelectorAll('.conteudo').forEach(c=>{
+        c.classList.remove('ativo');
+    });
+    document.getElementById(id).classList.add('ativo');
+}
+</script>
+
+</head>
+<body>
+
+<div class="layout">
+
+    <!-- MENU -->
+    <div class="menu">
+        <a href="#" onclick="mostrar('roblox')">Roblox</a>
+        <a href="#" onclick="mostrar('freefire')">Script Free Fire Xits</a>
+    </div>
+
+    <!-- ROBLOX -->
+    <div class="conteudo ativo" id="roblox">
+        <h1>lucaxx script!</h1>
+        <div class="container">
+            <div class="quadrado">Brainrot</div>
+            <div class="quadrado">99 Noites</div>
+            <div class="quadrado">Jogos de Tiro</div>
+            <div class="quadrado">Free Fire</div>
+            <div class="quadrado">FPS</div>
+            <div class="quadrado">Outros</div>
+        </div>
+    </div>
+
+    <!-- FREE FIRE -->
+    <div class="conteudo" id="freefire">
+        <h1>Free Fire Xits</h1>
+        <div class="container">
+            <div class="quadrado">Xit Head</div>
+            <div class="quadrado">Xit Full</div>
+            <div class="quadrado">Aimbot</div>
+            <div class="quadrado">Macro</div>
+            <div class="quadrado">Config Pro</div>
+            <div class="quadrado">Sensibilidade</div>
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>
